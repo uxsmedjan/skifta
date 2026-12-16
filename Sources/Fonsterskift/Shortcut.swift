@@ -52,8 +52,13 @@ final class Shortcut {
             case kVK_Tab: key = .tab
             case kVK_Escape: key = .escape
             default:
-                guard sequence.cycling else { return false }
-                key = .other
+                guard sequence.needsKey else { return false }
+                // Match the letter Command produces, so other keyboard layouts work.
+                switch NSEvent(cgEvent: event)?.characters(byApplyingModifiers: .command)?.lowercased() {
+                case "q": key = .quit
+                case "w": key = .close
+                default: key = .other
+                }
             }
         }
         let flags = event.flags
@@ -65,7 +70,7 @@ final class Shortcut {
         case .swallow: return true
         default:
             DispatchQueue.main.async { self.onAction(result) }
-            return result == .cancel || key == .tab && result != .abort
+            return [.cancel, .quit, .close].contains(result) || key == .tab && result != .abort
         }
     }
 

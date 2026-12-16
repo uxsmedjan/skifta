@@ -94,6 +94,7 @@ final class Switcher {
         var show = false
         var released = false
         var display: NSScreen?
+        var watched = Set<pid_t>()
     }
 
     private let catalog = WindowCatalog()
@@ -107,6 +108,10 @@ final class Switcher {
             if current == nil { begin() }
             current?.navigation.advance(reverse: backwards)
             update()
+        case .quit:
+            act { [catalog] in catalog.quit($0) }
+        case .close:
+            act { [catalog] in catalog.close($0) }
         case .finish:
             current?.released = true
             update()
@@ -143,6 +148,37 @@ final class Switcher {
             guard let self, let session, current === session else { return }
             session.show = true
             update()
+        }
+    }
+
+    /// Act only on a row the user can see.
+    private func act(_ action: (WindowTarget) -> Void) {
+        guard let session = current, session.show, !session.released, let windows = session.windows,
+              let index = session.navigation.index(count: windows.count) else { return }
+        let target = windows[index]
+        action(target)
+        if session.watched.insert(target.app.processIdentifier).inserted { watch(target.app, in: session) }
+    }
+
+    /// The app may ask about unsaved changes, so remove rows only once their windows are gone.
+    private func watch(_ app: NSRunningApplication, in session: Session) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.10) { [weak self, weak session] in
+            guard let self, let session, current === session else { return }
+            catalog.openWindows(in: app) { [weak self, weak session] open in
+                guard let self, let session, current === session, let windows = session.windows else { return }
+                if let open {
+                    let kept = windows.map { window in
+                        window.app != app || open.contains { CFEqual($0, window.element) }
+                    }
+                    if kept.contains(false) {
+                        session.navigation.retain(kept)
+                        session.windows = zip(windows, kept).filter(\.1).map(\.0)
+                        session.rows = []
+                        update()
+                    }
+                }
+                if session.windows?.contains(where: { $0.app == app }) == true { watch(app, in: session) }
+            }
         }
     }
 

@@ -177,6 +177,31 @@ final class WindowCatalog {
         return ranks.map(\.window)
     }
 
+    func quit(_ target: WindowTarget) {
+        // Like the system switcher, leave Finder running.
+        guard target.app.bundleIdentifier != "com.apple.finder" else { return }
+        target.app.terminate()
+    }
+
+    func close(_ target: WindowTarget) {
+        queue.async {
+            guard let button = attribute(target.element, kAXCloseButtonAttribute),
+                  CFGetTypeID(button) == AXUIElementGetTypeID() else { return }
+            AXUIElementPerformAction(button as! AXUIElement, kAXPressAction as CFString)
+        }
+    }
+
+    /// Reports nil when the app does not answer, so a busy app keeps its rows.
+    func openWindows(in app: NSRunningApplication, completion: @escaping ([AXUIElement]?) -> Void) {
+        if app.isTerminated { completion([]); return }
+        queue.async {
+            let root = AXUIElementCreateApplication(app.processIdentifier)
+            AXUIElementSetMessagingTimeout(root, 0.09)
+            let windows = attribute(root, kAXWindowsAttribute) as? [AXUIElement]
+            DispatchQueue.main.async { completion(windows) }
+        }
+    }
+
     func focus(_ target: WindowTarget) {
         guard !target.app.isTerminated, AXIsProcessTrusted() else { return }
         let window = target.element

@@ -40,6 +40,8 @@ The example uses synthetic titles and sample icons.
 | Hold Command and press Tab | Show the list after about 100 ms and move forward. |
 | Hold Command and press Shift–Tab | Move backward. |
 | Release Command | Focus the highlighted window. |
+| Press Q while the list is visible | Quit the highlighted app, including all its windows. Finder keeps running. |
+| Press W while the list is visible | Close the highlighted window. |
 | Press Escape before releasing Command | Cancel without changing focus. |
 
 Fönsterskift follows the system appearance. The list opens on the focused window’s display when macOS reports its position. Duplicate titles get numbers. Apps without accessible windows have no entries.
