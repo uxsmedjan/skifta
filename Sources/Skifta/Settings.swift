@@ -30,7 +30,7 @@ struct SettingsView: View {
             HStack(spacing: 12) {
                 Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 62, height: 62)
                 VStack(alignment: .leading, spacing: 5) {
-                    Text("Fönsterskift").font(.title2.bold())
+                    Text("Skifta").font(.title2.bold())
                     Text(tr("One row for every window.", "En rad för varje fönster."))
                         .foregroundStyle(.secondary)
                 }

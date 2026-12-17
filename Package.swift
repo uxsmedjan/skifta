@@ -2,10 +2,10 @@
 import PackageDescription
 
 let package = Package(
-    name: "Fonsterskift",
+    name: "Skifta",
     platforms: [.macOS(.v14)],
     targets: [
-        .executableTarget(name: "Fonsterskift"),
-        .testTarget(name: "FonsterskiftTests", dependencies: ["Fonsterskift"])
+        .executableTarget(name: "Skifta"),
+        .testTarget(name: "SkiftaTests", dependencies: ["Skifta"])
     ]
 )

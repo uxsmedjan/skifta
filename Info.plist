@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleIdentifier</key>
-	<string>io.github.uxsmedjan.fonsterskift</string>
+	<string>io.github.uxsmedjan.skifta</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleLocalizations</key>
@@ -12,15 +12,15 @@
 		<string>sv</string>
 	</array>
 	<key>CFBundleName</key>
-	<string>Fönsterskift</string>
+	<string>Skifta</string>
 	<key>CFBundleDisplayName</key>
-	<string>Fönsterskift</string>
+	<string>Skifta</string>
 	<key>CFBundleExecutable</key>
-	<string>Fonsterskift</string>
+	<string>Skifta</string>
 	<key>CFBundleIconFile</key>
-	<string>FonsterskiftIcon</string>
+	<string>SkiftaIcon</string>
 	<key>CFBundleIconName</key>
-	<string>FonsterskiftIcon</string>
+	<string>SkiftaIcon</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -38,6 +38,6 @@
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2026 uxsmedjan · MIT</string>
 	<key>NSAccessibilityUsageDescription</key>
-	<string>Fönsterskift uses Accessibility to list and focus your windows with Command–Tab.</string>
+	<string>Skifta uses Accessibility to list and focus your windows with Command–Tab.</string>
 </dict>
 </plist>

@@ -1,5 +1,5 @@
 import XCTest
-@testable import Fonsterskift
+@testable import Skifta
 
 final class NavigationTests: XCTestCase {
     func testWrapAndReverse() {

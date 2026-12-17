@@ -90,14 +90,14 @@ final class Controller: NSObject, NSApplicationDelegate, NSMenuDelegate {
             if let status { NSStatusBar.system.removeStatusItem(status); self.status = nil }
         } else if status == nil {
             let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-            item.button?.image = menuMark("Fönsterskift", fallback: "macwindow.on.rectangle")
+            item.button?.image = menuMark("Skifta", fallback: "macwindow.on.rectangle")
             let menu = NSMenu()
             menu.delegate = self
             menu.autoenablesItems = false
             item.menu = menu
             status = item
         }
-        status?.button?.toolTip = "Fönsterskift · " + model.message
+        status?.button?.toolTip = "Skifta · " + model.message
     }
 
     func menuNeedsUpdate(_ menu: NSMenu) {
@@ -107,13 +107,13 @@ final class Controller: NSObject, NSApplicationDelegate, NSMenuDelegate {
             menu.command(tr("Pause", "Pausa"), symbol: "pause") { [weak self] in self?.model.enable(false) }
         }
         menu.command(tr("Settings…", "Inställningar…"), symbol: "gearshape", key: ",") { [weak self] in self?.showSettings() }
-        menu.addFooter("Fönsterskift")
+        menu.addFooter("Skifta")
     }
 
     private func showSettings() {
         if window == nil {
             let panel = NSWindow(contentViewController: NSHostingController(rootView: SettingsView(model: model)))
-            panel.title = "Fönsterskift"
+            panel.title = "Skifta"
             panel.styleMask = [.titled, .closable]
             panel.isReleasedWhenClosed = false
             panel.center()
